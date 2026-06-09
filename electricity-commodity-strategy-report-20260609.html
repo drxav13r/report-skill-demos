@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electricity Commodity Strategy Research</title>
+  <style>
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:#17201b; background:#f6f7f4; }
+    header { background:#17372f; color:#f8fbf6; padding:32px 28px; }
+    main { max-width:1180px; margin:0 auto; padding:24px; }
+    h1 { margin:0; font-size:34px; letter-spacing:0; }
+    h2 { margin-top:32px; font-size:20px; }
+    p, li { line-height:1.55; }
+    .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap:12px; margin-top:18px; }
+    .kpi { background:#ffffff; border:1px solid #d9ded4; border-radius:8px; padding:14px; }
+    .kpi b { display:block; font-size:22px; margin-top:4px; }
+    .warn { background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:14px; }
+    table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #d9ded4; font-size:13px; }
+    th, td { padding:9px 10px; border-bottom:1px solid #e5e9df; text-align:right; white-space:nowrap; }
+    th:first-child, td:first-child { text-align:left; }
+    th { background:#edf1e8; }
+    a { color:#0f766e; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid #d9ded4; border-radius:8px; padding:16px; }
+    code { background:#edf1e8; padding:1px 4px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Electricity Commodity Strategy Research</h1>
+    <p>Independent PAW research session: AI data-center power demand, grid bottlenecks, power proxies, and commodity-linked instruments.</p>
+    <div class="kpis">
+      <div class="kpi">Recommendation<b>No paper launch</b></div>
+      <div class="kpi">Formal eval target<b>utility_generation_v1</b></div>
+      <div class="kpi">Net Sharpe<b>0.489</b></div>
+      <div class="kpi">OOS Sharpe<b>1.491</b></div>
+      <div class="kpi">Max DD<b>-38.59%</b></div>
+      <div class="kpi">Max PAW corr<b>0.253</b></div>
+    </div>
+  </header>
+  <main>
+    <section class="warn"><b>P0 gate:</b> PAW bias gate failed on the shift test. Treat results as research-only until the signal is audited with direct timestamped power data and walk-forward validation.</section>
+    <h2>Taxonomy</h2>
+    <div class="grid">
+      <div class="card"><b>Utilities / generation</b><p>XLU, VST, CEG, NRG, AEP, D, DUK, SO, PEG, ETR, PPL, EXC, NEE.</p></div>
+      <div class="card"><b>Grid equipment</b><p>GRID, ETN, PWR, VRT, HUBB, PH.</p></div>
+      <div class="card"><b>Uranium / nuclear fuel</b><p>URA, CCJ, UEC.</p></div>
+      <div class="card"><b>Gas / LNG</b><p>UNG, EQT, LNG, plus XLE as a broad energy hedge.</p></div>
+    </div>
+    <h2>Variant Metrics</h2>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Strategy</th><th>Gross Sh</th><th>Net Sh</th><th>Gross CAGR</th><th>Net CAGR</th><th>Gross DD</th><th>Net DD</th><th>Turnover</th><th>TC Drag</th><th>Net OOS Sh</th><th>Net OOS CAGR</th></tr></thead>
+      <tbody><tr><td>utility_generation_v1</td><td>0.493</td><td>0.489</td><td>+7.49%</td><td>+7.42%</td><td>-38.58%</td><td>-38.59%</td><td>3.328</td><td>+0.07%</td><td>1.491</td><td>+24.47%</td></tr><tr><td>static_power_basket_v1</td><td>0.881</td><td>0.878</td><td>+18.16%</td><td>+18.08%</td><td>-40.52%</td><td>-40.52%</td><td>3.137</td><td>+0.08%</td><td>1.282</td><td>+26.67%</td></tr><tr><td>power_demand_proxy_baseline_v1</td><td>0.754</td><td>0.750</td><td>+14.32%</td><td>+14.23%</td><td>-42.27%</td><td>-42.28%</td><td>3.299</td><td>+0.08%</td><td>1.206</td><td>+26.98%</td></tr><tr><td>grid_equipment_v1</td><td>0.779</td><td>0.776</td><td>+17.15%</td><td>+17.08%</td><td>-54.03%</td><td>-54.10%</td><td>2.888</td><td>+0.06%</td><td>1.066</td><td>+26.80%</td></tr><tr><td>power_demand_confirmed_v1</td><td>0.376</td><td>0.373</td><td>+5.93%</td><td>+5.85%</td><td>-43.32%</td><td>-43.33%</td><td>2.940</td><td>+0.07%</td><td>0.589</td><td>+12.90%</td></tr><tr><td>uranium_gas_barbell_v1</td><td>0.356</td><td>0.352</td><td>+6.20%</td><td>+6.09%</td><td>-61.90%</td><td>-61.97%</td><td>3.275</td><td>+0.10%</td><td>0.557</td><td>+12.51%</td></tr></tbody>
+    </table></div>
+    <h2>Formal PAW Eval</h2>
+    <ul>
+      <li>Gross Sharpe 0.493; net Sharpe 0.489; net CAGR +7.42%; net max drawdown -38.59%.</li>
+      <li>OOS from 2024-01-01: Sharpe 1.491, CAGR +24.47%, max drawdown -12.09%.</li>
+      <li>Annual turnover 3.328; base TC drag 0.0702% NAV/year; max participation 0.67%.</li>
+      <li>Factor R2 0.603; XLU beta 0.694; annualized regression alpha +0.73%.</li>
+      <li>Max existing PAW correlation 0.253 to <code>ai_winners_long_only_v1</code>.</li>
+    </ul>
+    <h2>Source Links</h2>
+    <ul>
+      <li><a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai">IEA Energy and AI</a></li>
+      <li><a href="https://www.eia.gov/todayinenergy/detail.php?id=67344">EIA data-center power-demand scenario</a></li>
+      <li><a href="https://ferc.gov/news-events/news/ferc-orders-action-co-location-issues-related-data-centers-running-ai">FERC PJM co-location proceeding</a></li>
+      <li><a href="https://www.pjm.com/library/reports-notices/rtep-documents.aspx">PJM RTEP</a></li>
+      <li><a href="https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2025-load-report.pdf">PJM 2025 load forecast</a></li>
+    </ul>
+    <h2>Local Drilldowns</h2>
+    <ul>
+      <li><a href="../eval_report/eval_dashboard.html">PAW eval dashboard</a></li>
+      <li><a href="../eval_report/internal_report.html">Internal performance report</a></li>
+      <li><a href="../eval_report/bias_report.html">Bias report</a></li>
+      <li><a href="../eval_report/summary.md">Eval summary markdown</a></li>
+    </ul>
+  </main>
+</body>
+</html>
